@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 250 250 252; --card: 255 255 255; --low: 244 242 247; --mid: 237 234 242; --tint: 233 222 244;
+  --ink: 29 26 36; --muted: 74 68 85; --line: 226 220 235; --outline: 123 116 135;
+  --primary: 99 14 212; --onprimary: 255 255 255; --primaryh: 124 58 237;
+  --danger: 186 26 26; --dangerc: 255 218 214; --ondangerc: 147 0 10;
+  --success: 21 128 61; --successc: 220 252 231; --onsuccessc: 20 83 45;
+  --warn: 180 83 9; --warnc: 254 243 199; --onwarnc: 120 53 15;
+  color-scheme: light;
+}
+.dark {
+  --canvas: 21 18 27; --card: 29 26 36; --low: 34 30 40; --mid: 44 40 51; --tint: 74 68 85;
+  --ink: 232 223 238; --muted: 204 195 216; --line: 74 68 85; --outline: 149 141 161;
+  --primary: 210 187 255; --onprimary: 63 0 142; --primaryh: 195 166 255;
+  --danger: 255 180 171; --dangerc: 147 0 10; --ondangerc: 255 218 214;
+  --success: 74 222 128; --successc: 20 57 31; --onsuccessc: 187 247 208;
+  --warn: 251 191 36; --warnc: 58 42 10; --onwarnc: 253 230 138;
+  color-scheme: dark;
+}
+
+@layer base {
+  body { @apply bg-canvas font-body text-sm text-ink antialiased; transition: background-color .2s, color .2s; }
+  h1, h2 { @apply font-display; }
+  ::selection { background: rgb(var(--primary) / .25); }
+}
+@layer components {
+  .field { @apply w-full rounded border border-line bg-card px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-1 focus:ring-primary; }
+  .label { @apply flex flex-col gap-1 text-xs font-medium text-ink; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-1.5 rounded bg-primary px-4 py-2 text-sm font-medium text-onprimary transition hover:bg-primaryh active:scale-[.97]; }
+  .btn-ghost { @apply inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-muted transition hover:bg-low hover:text-ink; }
+  .card { @apply rounded-md border border-line bg-card; }
+}
